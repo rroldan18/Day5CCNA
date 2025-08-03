@@ -1,0 +1,198 @@
+Day 5
+
+
+IPV6
+
+dict ipv6 allocation - give IPV6 in the PH to all company
+
+how to ping IPV6
+
+long version - fe80:000a:000b:000c:0000:0000:0000:a123
+short version -fe80:a:b:c::a123
+
+zero sa likod hindi tinatanggal
+zero sa harap tinatanggal
+
+ping -6 fe80:0000:0000:0000:0005:0000:0000:a123 - fe80::5:0:0:a123
+
+ex.
+1. 000a:000c:0000:0000:0000:0000:0000:0000/64 =
+	a:c:: /64
+2. 0000:0000:0000:0000:0000:0000:0000:0000/0 = 
+	::/0		
+3. fe80:0000:0000:0000:000a:0000:0000:000f/64 =
+	fe80::a:0:f/64
+4. 2002:6500:0000:3000:0000:0000:0000:0000/64 = 
+	2002:6500:0:3000::/64
+5. 0000:0000:0000:0000:0000:0000:0000:0001/128 = 
+	::1/128
+6. ff00:0000:0000:beef:a00a:0aa0:0000:0000/8 = 
+	FF00:0:0:BEEF:A00A:AA0:: /8
+
+
+
+Rivan subnetting method
+
+/48 - PH
+/48 to /64 -subnet
+
+ex.1
+subet 2001:df0:b740::/48
+into 25 PH govt. departments
+rivanMethod: CAI method:convert,addto/,iFingerMo.
+Convert: 25 is 5bits
+add:/48 + /5bits
+iFingerMo:
+8 4 2 1 	8 4 2 1		8 4 2 1		8 4 2 1
+
+1st) 0000
+2nd) 0800
+
+
+subet 2001:df0:b740::/48
+into 750 PH govt. departments
+rivanMethod: CAI method:convert,addto/,iFingerMo.
+Convert: 25 is 10bits
+add: /48 + /10 = /58
+iFingerMo:
+
+1.) 0000 0000 000
+2.) 0000 0000 004
+3.) 0000 0000 008
+4.) 0000 0000 00c
+5.) 0000 0000 0100
+6.) 0000 0000 0140
+
+config t
+ipv6 unicast-routing
+int lo 0
+ipv6 add 2001:df0:b740:0000::a/58
+int lo 1
+ipv6 add 2001:df0:b740:0040::a/58
+int lo 2
+ipv6 add 2001:df0:b740:0080::a/58
+int lo 3
+ipv6 add 2001:df0:b740:00c0::a/58
+int lo 4
+ipv6 add 2001:df0:b740:0100::a/58
+int lo 5
+ipv6 add 2001:df0:b740:0140::a/58
+int lo 6
+ipv6 add 2001:df0:b740:0180::a/58
+int lo 7
+ipv6 add 2001:df0:b740:01c0::a/58
+int lo 8
+ipv6 add 2001:df0:b740:0200::a/58
+int lo 9
+ipv6 add 2001:df0:b740:0240::a/58
+
+
+Bawal gamitin IPV6
+lalabas sa exam
+::/0		default route
+::1/128 	loopback
+FE80::/10 	Link-local unicast
+FECO::/10 	Site-local unicast
+FF00::/8 	Multicast
+
+
+Transition
+1.) Dual Sa
+
+subet 2001:df0:b740:0240::a/48
+into 28 PH govt. departments
+rivanMethod: CAI method:convert,addto/,iFingerMo.
+Convert: 28 is 5bits
+add: /48 + /5 = /53
+iFingerMo:
+
+1.) 0000 0000
+2.) 0000 0800
+3.) 0000 1000
+4.) 0000 1800
+5.) 0000 2000
+6.) 0000 2800
+
+
+config t
+ipv6 unicast-routing
+int lo 0
+ipv6 add 2001:df0:b740:0000::a/53
+int lo 1
+ipv6 add 2001:df0:b740:0800::a/53
+int lo 2
+ipv6 add 2001:df0:b740:1000::a/53
+int lo 3
+ipv6 add 2001:df0:b740:1800::a/53
+int lo 4
+ipv6 add 2001:df0:b740:2000::a/53
+int lo 5
+ipv6 add 2001:df0:b740:2800::a/53
+int lo 6
+ipv6 add 2001:df0:b740:3000::a/53
+
+
+
+How to jailBreak forgotten Password:
+Bios Abort / password recoveryconf
+
+remove power/ power on hold mode
+
+
+
+Jumpserver
+
+
+show cdp neighbors - cisco
+show lldp neighbors - not cisco
+
+arp
+stp - spanning-tree- 2secs
+spanning-tree - lower number wins
+
+Trunking
+conf t
+int range fa0/10-12
+swi tru encapsulation dot1q
+switchport mode trunk
+
+SPECIALIZING IN SWITCH:
+Master the 4 super Hereos of Switching
+
+Qpid: 802.1Q:trunking
+"make switch love each other!"LQ
+
+Darna: 802.1d: STP		--> nagpapatawad
+"slowly protect switches" , wait 30 seconds 
+lis=15, lrn=15s, fwd: or blk.
+
+WonderWoman: 802.1w: rapidSTP 	--> strick
+"quickly,Brutally protect switches"
+
+SuperMan: 802.1s: MiSTP
+"Protect Many Switches at the same time!"
+
+Port states Spanning tree protocol
+block listen learn forward
+
+
+Spanning tree - Hello
+
+
+Fail over
+Priority - first
+
+HSRP: hot standby routing protocol: all Cisco SW:
+    2 or more switches combine to form One virtualIP
+VRRP: virtual router redundancy protocol: any brand
+GLBP: global load balancing protocol: all Cisco Router
+SDWAN: take all fail over
+
+HSRP - combine IP address
+Port aggregation - combine cable
+Channel-group 1 mode active
+channel-protocol lacp
+
+https://www.pearsonvue.com/us/en/cisco.html
+
+cisco free for all
